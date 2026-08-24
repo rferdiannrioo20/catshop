@@ -1,1167 +1,301 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petshop</title>
 
-    <meta charset="UTF-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fffaf2;color:#26382b}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* NAVBAR */
+header{position:sticky;top:0;z-index:10;background:#fffaf2eF;border-bottom:1px solid #eee5d8;backdrop-filter:blur(10px)}
+.navbar{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:bold;color:#203d2b}
+.logo span{color:#ed8623}
+nav{display:flex;gap:28px}
+nav a{font-size:14px;font-weight:bold;color:#59645b;transition:.3s}
+nav a:hover{color:#ed8623}
+.nav-btn{display:flex;gap:8px}
+.nav-btn button{border:0;background:#edf2e9;border-radius:10px;padding:10px 13px;font-size:17px}
 
-    <title>Petshop</title>
+/* HERO */
+.hero{background:linear-gradient(135deg,#f6efdc,#e5f1e5);min-height:620px;display:flex;align-items:center;overflow:hidden}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.badge{display:inline-block;background:white;color:#ed8623;padding:9px 15px;border-radius:30px;font-size:11px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:58px;line-height:1.08;margin:20px 0;color:#203d2b}
+.hero h1 span{display:block;color:#ed8623}
+.hero p{color:#68736a;line-height:1.8;font-size:16px;max-width:550px}
+.buttons{display:flex;gap:12px;margin-top:28px}
+.btn{padding:13px 21px;border-radius:11px;font-weight:bold}
+.primary{background:#203d2b;color:white}
+.primary:hover{background:#ed8623}
+.secondary{border:2px solid #203d2b}
+.hero-stats{display:flex;gap:40px;margin-top:35px}
+.hero-stats strong{display:block;font-size:22px;color:#203d2b}
+.hero-stats small{color:#777}
 
-    <link rel="stylesheet" href="style.css">
+/* HERO IMAGE */
+.hero-image{height:450px;position:relative;display:flex;align-items:center;justify-content:center}
+.circle{position:absolute;width:360px;height:360px;border-radius:50%;background:#f5bd65}
+.pet{position:relative;z-index:2;font-size:190px;filter:drop-shadow(0 18px 10px #0002);animation:float 3s infinite ease-in-out}
+.float-card{position:absolute;z-index:3;background:white;border-radius:15px;padding:12px 15px;box-shadow:0 12px 30px #0002;font-size:27px}
+.float-card span{font-size:11px;font-weight:bold;vertical-align:middle}
+.one{top:55px;left:20px}
+.two{right:10px;bottom:70px}
+@keyframes float{50%{transform:translateY(-13px)}}
 
+/* SECTION */
+section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title span{font-size:11px;color:#ed8623;font-weight:bold;letter-spacing:2px}
+.section-title h2{font-size:35px;margin-top:7px}
+.section-title p{color:#777;margin-top:8px}
+
+/* KATEGORI */
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.category{background:white;border:1px solid #eee5d8;border-radius:20px;padding:27px;transition:.3s}
+.category:hover{transform:translateY(-7px);box-shadow:0 15px 35px #00000012}
+.icon{width:65px;height:65px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:17px;background:#fff0d8}
+.category:nth-child(2) .icon{background:#e5f3e5}
+.category:nth-child(3) .icon{background:#ebe8f8}
+.category:nth-child(4) .icon{background:#f8e5e5}
+.category h3{margin-bottom:7px}
+.category p{font-size:13px;color:#777;line-height:1.6}
+.category a{display:block;color:#ed8623;font-size:12px;font-weight:bold;margin-top:15px}
+
+/* PROMO */
+.promo{padding-top:0}
+.promo-box{background:linear-gradient(120deg,#203d2b,#355d43);border-radius:28px;padding:45px 55px;color:white;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.promo-box span{color:#f6bd65;font-size:11px;font-weight:bold;letter-spacing:2px}
+.promo-box h2{font-size:38px;margin:8px 0}
+.promo-box h2 strong{color:#f6bd65}
+.promo-box p{color:#d3ddd5;margin-bottom:20px}
+.promo-box a{display:inline-block;background:#ed8623;padding:12px 20px;border-radius:10px;font-weight:bold}
+.promo-pet{font-size:140px}
+
+/* PRODUK */
+.products{background:#f4f6ef}
+.product-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:35px}
+.product-head span{color:#ed8623;font-size:11px;font-weight:bold;letter-spacing:2px}
+.product-head h2{font-size:35px;margin-top:6px}
+.product-head button{border:0;background:none;color:#ed8623;font-weight:bold}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{background:white;border-radius:18px;overflow:hidden;border:1px solid #e9e8df;transition:.3s}
+.product:hover{transform:translateY(-6px);box-shadow:0 15px 35px #00000012}
+.product-img{height:190px;background:#fff0d8;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.discount{position:absolute;top:12px;left:12px;background:#ed8623;color:white;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:bold}
+.product-info{padding:18px}
+.product-info small{color:#ed8623;font-size:9px;font-weight:bold}
+.product-info h3{font-size:16px;margin:7px 0}
+.rating{font-size:11px;margin:8px 0}
+.rating span{color:#999}
+.price del{display:block;font-size:11px;color:#aaa}
+.price strong{font-size:18px;color:#203d2b}
+.product button{width:100%;margin-top:13px;padding:10px;border:0;border-radius:9px;background:#edf2e9;color:#203d2b;font-weight:bold}
+.product button:hover{background:#203d2b;color:white}
+
+/* TENTANG */
+.about{background:#fffaf2}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-image{height:400px;background:#e5f0df;border-radius:30px;display:flex;align-items:center;justify-content:center;position:relative}
+.about-circle{width:260px;height:260px;background:#f5bd65;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:140px}
+.about-text>span{color:#ed8623;font-size:11px;font-weight:bold;letter-spacing:2px}
+.about-text h2{font-size:40px;line-height:1.15;margin:12px 0}
+.about-text>p{color:#737c74;line-height:1.8}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;font-weight:bold;color:#415645}
+
+/* KONTAK */
+.contact{background:#f4f6ef}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact-card{text-align:center;background:white;border:1px solid #e7e7df;border-radius:18px;padding:30px}
+.contact-card div{font-size:35px}
+.contact-card h3{margin:8px 0}
+.contact-card p{color:#777;font-size:14px}
+
+/* FOOTER */
+footer{background:#17281d;color:#dce4dd;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer-logo{color:white;font-size:25px;font-weight:bold}
+.footer-logo span{color:#ed8623}
+footer h3{color:white;margin-bottom:12px}
+footer p,footer a{display:block;color:#9ca9a0;font-size:13px;margin:7px 0}
+.copyright{text-align:center;border-top:1px solid #304137;margin-top:35px;padding-top:18px;color:#89968d;font-size:12px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+nav{display:none}
+.hero-content,.about-content{grid-template-columns:1fr}
+.hero{padding:70px 0}
+.hero h1{font-size:45px}
+.hero-image{height:380px}
+.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+.hero h1{font-size:36px}
+.hero-stats{gap:20px}
+.buttons{flex-direction:column}
+.category-grid,.product-grid{grid-template-columns:1fr}
+.circle{width:280px;height:280px}
+.pet{font-size:145px}
+.float-card{transform:scale(.8)}
+.promo-box{padding:35px 25px}
+.promo-pet{display:none}
+.about-text h2{font-size:32px}
+.check{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 
 <body>
 
-
-    <!-- ================= HEADER ================= -->
-
-    <header class="header">
-
-        <div class="container navbar">
-
-
-            <div class="logo">
-
-                🐾
-
-                <span>Pet</span>shop
-
-            </div>
-
-
-            <nav>
-
-                <a href="#home">Home</a>
-
-                <a href="#kategori">Kategori</a>
-
-                <a href="#produk">Produk</a>
-
-                <a href="#tentang">Tentang Kami</a>
-
-                <a href="#kontak">Kontak</a>
-
-            </nav>
-
-
-            <div class="nav-right">
-
-                <button class="search-btn">
-                    🔍
-                </button>
-
-                <button class="cart-btn">
-                    🛒
-
-                    <span>
-                        0
-                    </span>
-
-                </button>
-
-            </div>
-
-
-        </div>
-
-    </header>
-
-
-
-    <!-- ================= HOME ================= -->
-
-    <section id="home" class="hero">
-
-
-        <div class="container hero-container">
-
-
-            <div class="hero-text">
-
-
-                <div class="badge">
-
-                    🐾 PETSHOP TERPERCAYA
-
-                </div>
-
-
-                <h1>
-
-                    Sayangi Hewanmu,
-
-                    <span>
-
-                        Berikan yang Terbaik.
-
-                    </span>
-
-                </h1>
-
-
-                <p>
-
-                    Temukan berbagai kebutuhan hewan peliharaan
-                    mulai dari makanan, vitamin, mainan hingga
-                    aksesoris dengan kualitas terbaik.
-
-                </p>
-
-
-                <div class="hero-buttons">
-
-
-                    <a href="#produk" class="btn-primary">
-
-                        Belanja Sekarang
-
-                        →
-
-                    </a>
-
-
-                    <a href="#kategori" class="btn-secondary">
-
-                        Lihat Kategori
-
-                    </a>
-
-
-                </div>
-
-
-                <div class="hero-info">
-
-
-                    <div>
-
-                        <strong>
-
-                            500+
-
-                        </strong>
-
-                        <small>
-
-                            Produk
-
-                        </small>
-
-                    </div>
-
-
-                    <div>
-
-                        <strong>
-
-                            1.000+
-
-                        </strong>
-
-                        <small>
-
-                            Pelanggan
-
-                        </small>
-
-                    </div>
-
-
-                    <div>
-
-                        <strong>
-
-                            4.9 ⭐
-
-                        </strong>
-
-                        <small>
-
-                            Rating
-
-                        </small>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="hero-image">
-
-
-                <div class="circle">
-
-                </div>
-
-
-                <div class="main-pet">
-
-                    🐶
-
-                </div>
-
-
-                <div class="floating-card card-one">
-
-                    🐱
-
-                    <div>
-
-                        <strong>
-
-                            Cat Food
-
-                        </strong>
-
-                        <small>
-
-                            Best Seller
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-
-                <div class="floating-card card-two">
-
-                    🦴
-
-                    <div>
-
-                        <strong>
-
-                            Pet Care
-
-                        </strong>
-
-                        <small>
-
-                            Premium
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= KATEGORI ================= -->
-
-    <section id="kategori" class="kategori">
-
-
-        <div class="container">
-
-
-            <div class="section-title">
-
-                <span>
-
-                    PILIH KEBUTUHAN HEWANMU
-
-                </span>
-
-                <h2>
-
-                    Belanja Berdasarkan Kategori
-
-                </h2>
-
-                <p>
-
-                    Semua kebutuhan hewan peliharaan
-                    dalam satu tempat.
-
-                </p>
-
-            </div>
-
-
-
-            <div class="kategori-grid">
-
-
-                <div class="kategori-card">
-
-                    <div class="icon makanan">
-
-                        🍖
-
-                    </div>
-
-                    <h3>
-
-                        Makanan
-
-                    </h3>
-
-                    <p>
-
-                        Makanan berkualitas
-                        untuk hewanmu.
-
-                    </p>
-
-                    <a href="#produk">
-
-                        Lihat Produk →
-
-                    </a>
-
-                </div>
-
-
-
-                <div class="kategori-card">
-
-                    <div class="icon vitamin">
-
-                        💊
-
-                    </div>
-
-                    <h3>
-
-                        Vitamin
-
-                    </h3>
-
-                    <p>
-
-                        Menjaga kesehatan
-                        hewan kesayangan.
-
-                    </p>
-
-                    <a href="#produk">
-
-                        Lihat Produk →
-
-                    </a>
-
-                </div>
-
-
-
-                <div class="kategori-card">
-
-                    <div class="icon mainan">
-
-                        🎾
-
-                    </div>
-
-                    <h3>
-
-                        Mainan
-
-                    </h3>
-
-                    <p>
-
-                        Buat hewanmu semakin
-                        aktif dan ceria.
-
-                    </p>
-
-                    <a href="#produk">
-
-                        Lihat Produk →
-
-                    </a>
-
-                </div>
-
-
-
-                <div class="kategori-card">
-
-                    <div class="icon aksesoris">
-
-                        🦴
-
-                    </div>
-
-                    <h3>
-
-                        Aksesoris
-
-                    </h3>
-
-                    <p>
-
-                        Lengkapi kebutuhan
-                        hewan peliharaanmu.
-
-                    </p>
-
-                    <a href="#produk">
-
-                        Lihat Produk →
-
-                    </a>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= PROMO ================= -->
-
-    <section class="promo">
-
-
-        <div class="container promo-box">
-
-
-            <div class="promo-text">
-
-
-                <span>
-
-                    🔥 PROMO SPESIAL
-
-                </span>
-
-
-                <h2>
-
-                    Diskon Hingga
-
-                    <strong>
-
-                        30%
-
-                    </strong>
-
-                </h2>
-
-
-                <p>
-
-                    Dapatkan harga spesial untuk
-                    berbagai produk pilihan.
-
-                </p>
-
-
-                <a href="#produk">
-
-                    Belanja Sekarang →
-
-                </a>
-
-
-            </div>
-
-
-            <div class="promo-pet">
-
-                🐕‍🦺
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= PRODUK ================= -->
-
-    <section id="produk" class="produk">
-
-
-        <div class="container">
-
-
-            <div class="product-heading">
-
-
-                <div>
-
-                    <span>
-
-                        PRODUK PILIHAN
-
-                    </span>
-
-                    <h2>
-
-                        Favorit Pelanggan
-
-                    </h2>
-
-                </div>
-
-
-                <button>
-
-                    Lihat Semua →
-
-                </button>
-
-
-            </div>
-
-
-
-            <div class="product-grid">
-
-
-                <!-- PRODUK 1 -->
-
-                <div class="product-card">
-
-
-                    <div class="product-image">
-
-                        <span class="discount">
-
-                            -20%
-
-                        </span>
-
-                        🍖
-
-                    </div>
-
-
-                    <div class="product-info">
-
-
-                        <small>
-
-                            MAKANAN
-
-                        </small>
-
-
-                        <h3>
-
-                            Premium Dog Food
-
-                        </h3>
-
-
-                        <div class="rating">
-
-                            ⭐⭐⭐⭐⭐
-
-                            <span>
-
-                                (120)
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            <del>
-
-                                Rp95.000
-
-                            </del>
-
-                            <strong>
-
-                                Rp75.000
-
-                            </strong>
-
-                        </div>
-
-
-                        <button>
-
-                            + Keranjang
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- PRODUK 2 -->
-
-                <div class="product-card">
-
-
-                    <div class="product-image">
-
-                        <span class="discount">
-
-                            -15%
-
-                        </span>
-
-                        🐟
-
-                    </div>
-
-
-                    <div class="product-info">
-
-
-                        <small>
-
-                            MAKANAN
-
-                        </small>
-
-
-                        <h3>
-
-                            Cat Food Tuna
-
-                        </h3>
-
-
-                        <div class="rating">
-
-                            ⭐⭐⭐⭐⭐
-
-                            <span>
-
-                                (98)
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            <del>
-
-                                Rp55.000
-
-                            </del>
-
-                            <strong>
-
-                                Rp45.000
-
-                            </strong>
-
-                        </div>
-
-
-                        <button>
-
-                            + Keranjang
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- PRODUK 3 -->
-
-                <div class="product-card">
-
-
-                    <div class="product-image">
-
-                        🎾
-
-                    </div>
-
-
-                    <div class="product-info">
-
-
-                        <small>
-
-                            MAINAN
-
-                        </small>
-
-
-                        <h3>
-
-                            Bola Karet Pet
-
-                        </h3>
-
-
-                        <div class="rating">
-
-                            ⭐⭐⭐⭐⭐
-
-                            <span>
-
-                                (75)
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            <strong>
-
-                                Rp25.000
-
-                            </strong>
-
-                        </div>
-
-
-                        <button>
-
-                            + Keranjang
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-
-                <!-- PRODUK 4 -->
-
-                <div class="product-card">
-
-
-                    <div class="product-image">
-
-                        🦴
-
-                    </div>
-
-
-                    <div class="product-info">
-
-
-                        <small>
-
-                            AKSESORIS
-
-                        </small>
-
-
-                        <h3>
-
-                            Kalung Pet Premium
-
-                        </h3>
-
-
-                        <div class="rating">
-
-                            ⭐⭐⭐⭐⭐
-
-                            <span>
-
-                                (64)
-
-                            </span>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            <strong>
-
-                                Rp35.000
-
-                            </strong>
-
-                        </div>
-
-
-                        <button>
-
-                            + Keranjang
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= TENTANG ================= -->
-
-    <section id="tentang" class="tentang">
-
-
-        <div class="container tentang-container">
-
-
-            <div class="tentang-image">
-
-
-                <div class="about-circle">
-
-                    🐱
-
-                </div>
-
-
-                <div class="experience">
-
-                    <strong>
-
-                        5+
-
-                    </strong>
-
-                    <span>
-
-                        Tahun
-
-                        <br>
-
-                        Melayani
-
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="tentang-text">
-
-
-                <span>
-
-                    TENTANG KAMI
-
-                </span>
-
-
-                <h2>
-
-                    Karena mereka bukan
-                    sekadar hewan.
-
-                </h2>
-
-
-                <p>
-
-                    Kami percaya bahwa hewan peliharaan
-                    adalah bagian dari keluarga. Karena itu,
-                    kami menyediakan produk berkualitas
-                    agar mereka selalu sehat, aktif,
-                    dan bahagia.
-
-                </p>
-
-
-                <div class="check-list">
-
-                    <p>
-
-                        ✓ Produk berkualitas
-
-                    </p>
-
-                    <p>
-
-                        ✓ Harga terjangkau
-
-                    </p>
-
-                    <p>
-
-                        ✓ Pengiriman cepat
-
-                    </p>
-
-                    <p>
-
-                        ✓ Pelayanan terbaik
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= KONTAK ================= -->
-
-    <section id="kontak" class="kontak">
-
-
-        <div class="container">
-
-
-            <div class="section-title">
-
-                <span>
-
-                    HUBUNGI KAMI
-
-                </span>
-
-                <h2>
-
-                    Ada yang bisa kami bantu?
-
-                </h2>
-
-            </div>
-
-
-
-            <div class="contact-grid">
-
-
-                <div class="contact-card">
-
-                    <div>
-
-                        📍
-
-                    </div>
-
-                    <h3>
-
-                        Alamat
-
-                    </h3>
-
-                    <p>
-
-                        Jl. Petshop No. 10,
-                        Indonesia
-
-                    </p>
-
-                </div>
-
-
-                <div class="contact-card">
-
-                    <div>
-
-                        📱
-
-                    </div>
-
-                    <h3>
-
-                        WhatsApp
-
-                    </h3>
-
-                    <p>
-
-                        0812-3456-7890
-
-                    </p>
-
-                </div>
-
-
-                <div class="contact-card">
-
-                    <div>
-
-                        ✉️
-
-                    </div>
-
-                    <h3>
-
-                        Email
-
-                    </h3>
-
-                    <p>
-
-                        petshop@gmail.com
-
-                    </p>
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-
-        <div class="container footer-container">
-
-
-            <div>
-
-                <div class="logo footer-logo">
-
-                    🐾 <span>Pet</span>shop
-
-                </div>
-
-
-                <p>
-
-                    Tempat terbaik untuk
-                    kebutuhan hewan kesayanganmu.
-
-                </p>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-
-                    Menu
-
-                </h3>
-
-                <a href="#home">
-
-                    Home
-
-                </a>
-
-                <a href="#produk">
-
-                    Produk
-
-                </a>
-
-                <a href="#tentang">
-
-                    Tentang Kami
-
-                </a>
-
-            </div>
-
-
-            <div>
-
-                <h3>
-
-                    Sosial Media
-
-                </h3>
-
-                <p>
-
-                    Instagram
-
-                </p>
-
-                <p>
-
-                    Facebook
-
-                </p>
-
-                <p>
-
-                    TikTok
-
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="copyright">
-
-            © 2026 Petshop. All Rights Reserved.
-
-        </div>
-
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
+<header>
+<div class="container navbar">
+<div class="logo">🐾 <span>Pet</span>shop</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#kategori">Kategori</a>
+<a href="#produk">Produk</a>
+<a href="#tentang">Tentang</a>
+<a href="#kontak">Kontak</a>
+</nav>
+<div class="nav-btn">
+<button>🔍</button>
+<button>🛒</button>
+</div>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="hero-text">
+<div class="badge">🐾 PETSHOP TERPERCAYA</div>
+<h1>Sayangi Hewanmu,<span>Berikan yang Terbaik.</span></h1>
+<p>Temukan makanan, vitamin, mainan, dan aksesoris terbaik untuk hewan kesayanganmu dengan harga bersahabat.</p>
+<div class="buttons">
+<a href="#produk" class="btn primary">Belanja Sekarang →</a>
+<a href="#kategori" class="btn secondary">Lihat Kategori</a>
+</div>
+<div class="hero-stats">
+<div><strong>500+</strong><small>Produk</small></div>
+<div><strong>1.000+</strong><small>Pelanggan</small></div>
+<div><strong>4.9 ⭐</strong><small>Rating</small></div>
+</div>
+</div>
+<div class="hero-image">
+<div class="circle"></div>
+<div class="pet">🐶</div>
+<div class="float-card one">🐱 <span>Cat Food</span></div>
+<div class="float-card two">🦴 <span>Pet Care</span></div>
+</div>
+</div>
+</section>
+
+<section id="kategori">
+<div class="container">
+<div class="section-title">
+<span>KATEGORI PRODUK</span>
+<h2>Temukan Kebutuhan Hewanmu</h2>
+<p>Semua kebutuhan peliharaan dalam satu tempat.</p>
+</div>
+<div class="category-grid">
+<div class="category"><div class="icon">🍖</div><h3>Makanan</h3><p>Makanan berkualitas untuk anjing dan kucing.</p><a href="#produk">Lihat Produk →</a></div>
+<div class="category"><div class="icon">💊</div><h3>Vitamin</h3><p>Menjaga kesehatan dan daya tahan tubuh.</p><a href="#produk">Lihat Produk →</a></div>
+<div class="category"><div class="icon">🎾</div><h3>Mainan</h3><p>Mainan seru agar hewan tetap aktif.</p><a href="#produk">Lihat Produk →</a></div>
+<div class="category"><div class="icon">🦴</div><h3>Aksesoris</h3><p>Lengkapi kebutuhan hewan kesayangan.</p><a href="#produk">Lihat Produk →</a></div>
+</div>
+</div>
+</section>
+
+<section class="promo">
+<div class="container promo-box">
+<div>
+<span>🔥 PROMO SPESIAL</span>
+<h2>Diskon Hingga <strong>30%</strong></h2>
+<p>Dapatkan harga spesial untuk produk pilihan minggu ini.</p>
+<a href="#produk">Belanja Sekarang →</a>
+</div>
+<div class="promo-pet">🐕</div>
+</div>
+</section>
+
+<section class="products" id="produk">
+<div class="container">
+<div class="product-head">
+<div><span>BEST SELLER</span><h2>Produk Favorit</h2></div>
+<button>Lihat Semua →</button>
+</div>
+<div class="product-grid">
+
+<div class="product">
+<div class="product-img"><span class="discount">-20%</span>🍖</div>
+<div class="product-info"><small>MAKANAN</small><h3>Premium Dog Food</h3><div class="rating">⭐⭐⭐⭐⭐ <span>(120)</span></div><div class="price"><del>Rp95.000</del><strong>Rp75.000</strong></div><button>+ Keranjang</button></div>
+</div>
+
+<div class="product">
+<div class="product-img"><span class="discount">-15%</span>🐟</div>
+<div class="product-info"><small>MAKANAN</small><h3>Cat Food Tuna</h3><div class="rating">⭐⭐⭐⭐⭐ <span>(98)</span></div><div class="price"><del>Rp55.000</del><strong>Rp45.000</strong></div><button>+ Keranjang</button></div>
+</div>
+
+<div class="product">
+<div class="product-img">🎾</div>
+<div class="product-info"><small>MAINAN</small><h3>Bola Karet Pet</h3><div class="rating">⭐⭐⭐⭐⭐ <span>(75)</span></div><div class="price"><strong>Rp25.000</strong></div><button>+ Keranjang</button></div>
+</div>
+
+<div class="product">
+<div class="product-img">🦴</div>
+<div class="product-info"><small>AKSESORIS</small><h3>Kalung Pet Premium</h3><div class="rating">⭐⭐⭐⭐⭐ <span>(64)</span></div><div class="price"><strong>Rp35.000</strong></div><button>+ Keranjang</button></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="about" id="tentang">
+<div class="container about-content">
+<div class="about-image"><div class="about-circle">🐱</div></div>
+<div class="about-text">
+<span>TENTANG KAMI</span>
+<h2>Karena mereka bukan sekadar hewan.</h2>
+<p>Kami percaya hewan peliharaan adalah bagian dari keluarga. Karena itu, kami menyediakan produk berkualitas agar mereka selalu sehat, aktif, dan bahagia.</p>
+<div class="check">
+<div>✓ Produk berkualitas</div>
+<div>✓ Harga terjangkau</div>
+<div>✓ Pengiriman cepat</div>
+<div>✓ Pelayanan terbaik</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="kontak">
+<div class="container">
+<div class="section-title">
+<span>HUBUNGI KAMI</span>
+<h2>Ada yang bisa kami bantu?</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-card"><div>📍</div><h3>Alamat</h3><p>Jl. Petshop No. 10, Indonesia</p></div>
+<div class="contact-card"><div>📱</div><h3>WhatsApp</h3><p>0812-3456-7890</p></div>
+<div class="contact-card"><div>✉️</div><h3>Email</h3><p>petshop@gmail.com</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-grid">
+<div><div class="footer-logo">🐾 <span>Pet</span>shop</div><p>Tempat terbaik untuk kebutuhan hewan kesayanganmu.</p></div>
+<div><h3>Menu</h3><a href="#home">Home</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a></div>
+<div><h3>Sosial Media</h3><p>Instagram</p><p>Facebook</p><p>TikTok</p></div>
+</div>
+<div class="copyright">© 2026 Petshop. All Rights Reserved.</div>
+</footer>
 
 </body>
-
 </html>
